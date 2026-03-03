@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politika privatnosti - Domaćin</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 { color: #1e40af; }
+        h2 { color: #3b82f6; margin-top: 30px; }
+        h3 { color: #555; margin-top: 15px; }
+        .date { color: #666; font-style: italic; }
+        a { color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <h1>Politika privatnosti — Domaćin</h1>
+    <p class="date">Poslednja izmena: 3. mart 2026.</p>
+    <p>Developer: Nenad Mihajlović (nvmihajlovic@gmail.com)</p>
+
+    <h2>1. Uvod</h2>
+    <p>
+        Domaćin („Aplikacija“) je Android aplikacija za upravljanje ličnim finansijama
+        koja pomaže korisnicima da prate prihode, rashode i štedne ciljeve.
+        Ova politika privatnosti objašnjava koje podatke Aplikacija prikuplja,
+        kako ih koristi i sa kim ih deli.
+    </p>
+
+    <h2>2. Prikupljanje i čuvanje podataka</h2>
+    <p>
+        Svi finansijski podaci koje unesete (transakcije, štedni ciljevi, postavke)
+        čuvaju se <strong>isključivo lokalno na vašem uređaju</strong>.
+        Aplikacija nema korisnički nalog, server ni bazu podataka u oblaku.
+    </p>
+    <h3>Podaci koji se čuvaju lokalno:</h3>
+    <ul>
+        <li>Transakcije (prihodi i rashodi)</li>
+        <li>Štedni ciljevi i uplate ka njima</li>
+        <li>Postavke aplikacije (valuta, podsetnici)</li>
+        <li>Dnevni brojač OCR skeniranja</li>
+    </ul>
+    <p>
+        <strong>Aplikacija ne prikuplja lične podatke</strong> kao što su ime,
+        email adresa, lokacija, kontakti ili identifikatori uređaja.
+    </p>
+
+    <h2>3. Eksterni servisi i deljenje podataka</h2>
+    <p>Aplikacija koristi sledeće eksterne servise koji zahtevaju internet konekciju:</p>
+
+    <h3>3.1 Google Cloud Vision API (OCR skeniranje računa)</h3>
+    <p>
+        Kada koristite funkciju skeniranja računa, slika računa se šalje na
+        Google Cloud Vision API radi prepoznavanja teksta (iznosa).
+        Funkcija je ograničena na 3 skeniranja dnevno.
+    </p>
+    <ul>
+        <li><strong>Šta se šalje:</strong> Slika računa (fotografija ili izbor iz galerije)</li>
+        <li><strong>Svrha:</strong> Automatsko prepoznavanje iznosa na računu</li>
+        <li><strong>Čuvanje:</strong> Slika se ne čuva na Google-ovim serverima nakon obrade</li>
+        <li><strong>Kontrola:</strong> Ova funkcija je potpuno opciona — ne morate je koristiti</li>
+    </ul>
+    <p>
+        Google-ova politika privatnosti:
+        <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a>
+    </p>
+
+    <h3>3.2 ExchangeRate-API (kursevi valuta)</h3>
+    <p>
+        Za konverziju valuta (RSD, EUR, USD), Aplikacija dohvata javno dostupne kurseve
+        sa servisa open.er-api.com. Ne šalju se nikakvi korisnički podaci —
+        samo standardni HTTP zahtev za trenutne kurseve.
+    </p>
+
+    <h3>3.3 Poreska uprava Srbije (fiskalni QR kodovi)</h3>
+    <p>
+        Kada skenirate QR kod sa fiskalnog računa, Aplikacija pristupa
+        veb stranici Poreske uprave Srbije (suf.purs.gov.rs) radi očitavanja
+        iznosa sa računa. Ne šalju se nikakvi korisnički podaci —
+        Aplikacija samo čita javno dostupne podatke sa fiskalnog računa.
+    </p>
+
+    <h3>3.4 Šta Aplikacija NE koristi</h3>
+    <p>Aplikacija <strong>ne koristi</strong>:</p>
+    <ul>
+        <li>Analitiku ili praćenje korisnika</li>
+        <li>Reklamne mreže ili SDK-ove</li>
+        <li>Firebase, Facebook SDK ili slične servise</li>
+        <li>Bilo kakvo prikupljanje identifikatora uređaja</li>
+    </ul>
+
+    <h2>4. Dozvole aplikacije</h2>
+    <p>Aplikacija zahteva sledeće Android dozvole:</p>
+    <ul>
+        <li><strong>Kamera:</strong> Za skeniranje QR kodova i fotografisanje računa za OCR</li>
+        <li><strong>Galerija (Photo Library):</strong> Za učitavanje postojećih slika računa iz galerije za OCR obradu</li>
+        <li><strong>Skladište (čitanje/pisanje):</strong> Za izvoz podataka u CSV format i backup/restore funkciju</li>
+        <li><strong>Notifikacije:</strong> Za podsetnike o unosu rashoda i štednji (opciono, korisnik sam podešava)</li>
+        <li><strong>Internet:</strong> Za OCR skeniranje, dohvatanje kurseva valuta i čitanje fiskalnih računa</li>
+    </ul>
+    <p>Sve dozvole se koriste isključivo za navedene funkcionalnosti.</p>
+
+    <h2>5. Prijava problema (dijagnostika)</h2>
+    <p>
+        Aplikacija sadrži funkciju „Prijavi problem“ koja omogućava korisniku da
+        pošalje dijagnostički izveštaj razvojnom timu putem email-a.
+    </p>
+    <ul>
+        <li><strong>Pokretanje:</strong> Isključivo ručno, od strane korisnika</li>
+        <li><strong>Šta sadrži:</strong> Verzija aplikacije, verzija Android-a, model uređaja, lokalizacija, vremenska zona, logovi grešaka iz aplikacije i opis problema koji korisnik unese</li>
+        <li><strong>Zaštita:</strong> Lični podaci (email adrese, brojevi telefona, brojevi kartica, JMBG) se automatski uklanjaju pre slanja</li>
+        <li><strong>Slanje:</strong> Izveštaj se šalje putem korisnikovog email klijenta — korisnik vidi sadržaj pre slanja i može da odustane</li>
+    </ul>
+    <p>
+        Ova funkcija se nikada ne pokreće automatski i ne šalje podatke bez vašeg znanja.
+    </p>
+
+    <h2>6. Bezbednost podataka</h2>
+    <p>
+        Podaci se čuvaju u internom skladištu aplikacije na vašem uređaju.
+        Dostupni su samo aplikaciji Domaćin i ne dele se sa drugim aplikacijama.
+        Preporučujemo redovno korišćenje backup funkcije za zaštitu od gubitka podataka.
+    </p>
+
+    <h2>7. Brisanje podataka</h2>
+    <p>Možete obrisati sve podatke na dva načina:</p>
+    <ul>
+        <li>Deinstaliranjem aplikacije (briše sve lokalne podatke)</li>
+        <li>Kroz Android podešavanja → Aplikacije → Domaćin → Obriši podatke</li>
+    </ul>
+
+    <h2>8. Dečija privatnost</h2>
+    <p>
+        Aplikacija nije namenjena deci mlađoj od 13 godina.
+        Ne prikupljamo svesno podatke od dece. Ako saznamo da dete koristi
+        Aplikaciju bez saglasnosti roditelja, preduzećemo korake da uklonimo
+        sve povezane podatke.
+    </p>
+
+    <h2>9. Prava korisnika</h2>
+    <p>Kao korisnik imate pravo da:</p>
+    <ul>
+        <li>Pregledate sve svoje podatke (vidljivi su u samoj aplikaciji)</li>
+        <li>Izvezete svoje podatke u CSV format</li>
+        <li>Obrišete sve podatke (deinstalacijom ili brisanjem podataka aplikacije)</li>
+        <li>Ne koristite funkcije koje zahtevaju internet (OCR, kursevi i fiskalni QR su opcioni)</li>
+    </ul>
+
+    <h2>10. Izmene politike privatnosti</h2>
+    <p>
+        Zadržavamo pravo da ažuriramo ovu politiku privatnosti.
+        Svaka izmena će biti objavljena na ovoj stranici sa novim datumom.
+        Nastavak korišćenja Aplikacije nakon izmena podrazumeva prihvatanje
+        ažurirane politike.
+    </p>
+
+    <h2>11. Kontakt</h2>
+    <p>
+        Za sva pitanja, nedoumice ili zahteve u vezi sa politikom privatnosti:<br>
+        <strong>Email:</strong> <a href="mailto:nvmihajlovic@gmail.com">nvmihajlovic@gmail.com</a><br>
+        <strong>Developer:</strong> Nenad Mihajlović
+    </p>
+
+    <hr style="margin-top: 50px;">
+    <p style="text-align: center; color: #666; font-size: 14px;">
+        © 2026 Domaćin. Sva prava zadržana.
+    </p>
+</body>
+</html>
